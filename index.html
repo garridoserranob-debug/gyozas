@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo cocinar tus gyozas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cálida y práctica, como alguien de la casa explicándote junto a la cocina.
+IDEA: la ficha de cocina pegada al lado de la sartén: pasos grandes con su minuto.
+PICTURE: una sartén vista desde arriba con gyozas de base dorada y vapor.
+COLOUR and TYPE: blanco arroz, café soya profundo, dorado costra, verde cebollín; Zen Kaku Gothic + Nunito Sans.
+LAYOUT: portada con sartén, pasos con temporizador, salsas, conservación, el fondo de colágeno.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#17110d);--ink:light-dark(#2a1a10,#f4ece1);--soft:light-dark(#6b5546,#c4b2a2);
+--soy:light-dark(#3b2416,#f0e2d0);--gold:light-dark(#d98e1f,#f0ac3c);--green:light-dark(#3f7d32,#7cc068);
+--card:light-dark(#fff,#221912);--line:light-dark(#eadfce,#3a2c22);--hero:light-dark(#3b2416,#0f0a07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{background:var(--hero);color:#fbf3e6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+.hero p{color:#e5d5c2;max-width:34ch;margin:14px 0 0}
+.tag{display:inline-block;background:var(--gold);color:#2a1a10;font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.pan{width:100%;height:auto;display:block}
+.steam path{animation:rise 3.2s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.5}}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:62ch}
+.need{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px}
+.steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.num{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soy);color:var(--bg);font:900 28px "Zen Kaku Gothic New",sans-serif}
+.step h3{font-size:21px;margin-bottom:4px}.step p{margin:0;color:var(--soft)}
+.step.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.step.done .num{background:var(--green)}
+.tbtn{min-width:118px;min-height:48px;border-radius:12px;border:2px solid var(--soy);background:transparent;color:var(--ink);font:800 17px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tbtn.run{background:var(--gold);border-color:var(--gold);color:#2a1a10}
+.warn{margin-top:18px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,var(--bg));font-size:16px}
+.vid{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:10px 20px;border-radius:12px;background:#c8102e;color:#fff;font-weight:800;text-decoration:none}
+.vid:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.sauce{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sauce h3{font-size:20px;margin-bottom:6px}.sauce p{margin:0;color:var(--soft);font-size:16px}
+.dot{width:34px;height:34px;border-radius:50%;margin-bottom:12px}
+.alt{background:color-mix(in srgb,var(--soy) 6%,var(--bg))}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;padding:0;margin:0;list-style:none}
+.rules li{padding-left:30px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--green)}
+.rules li.no::before{background:#c8452f}
+.fondo{background:var(--gold);color:#2a1a10}
+.fondo .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.fondo p{margin:10px 0 0;max-width:56ch}
+.bowl{width:100%;max-width:300px;justify-self:center}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:28px 16px 40px}
+@media(max-width:640px){
+ .hero .wrap,.fondo .wrap{grid-template-columns:1fr}
+ .step{grid-template-columns:48px minmax(0,1fr);padding:16px}
+ .num{width:48px;height:48px;font-size:22px}
+ .tbtn{grid-column:1/-1;width:100%}
+ .bowl{max-width:200px}
+}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Hechas a mano · Congeladas</span>
+   <h1>Tus gyozas, listas en 10 minutos</h1>
+   <p>Directo del congelador a la sartén. Sin descongelar. Sigue estos pasos y quedan doradas abajo y jugosas por dentro.</p>
+  </div>
+  <svg class="pan" viewBox="0 0 400 300" role="img" aria-label="Sartén con gyozas doradas y vapor">
+   <defs>
+    <radialGradient id="pg" cx="45%" cy="40%"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#1c1c1c"/></radialGradient>
+    <linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1df"/><stop offset=".62" stop-color="#f1dcb6"/><stop offset=".63" stop-color="#e3a347"/><stop offset="1" stop-color="#b8701c"/></linearGradient>
+    <g id="g"><path d="M-34 10 Q-36 -22 0 -26 Q36 -22 34 10 Z" fill="url(#gz)" stroke="#8a5418" stroke-width="1.5"/>
+     <path d="M-20 -14 q4 6 0 12 M-8 -20 q4 7 0 14 M6 -20 q4 7 0 14 M19 -14 q4 6 0 12" stroke="#d8bd92" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+   </defs>
+   <rect x="300" y="132" width="110" height="22" rx="11" fill="#2a2a2a" transform="rotate(-8 300 143)"/>
+   <ellipse cx="180" cy="164" rx="150" ry="112" fill="#0d0d0d" opacity=".35"/>
+   <ellipse cx="174" cy="152" rx="148" ry="110" fill="url(#pg)"/>
+   <ellipse cx="174" cy="152" rx="130" ry="94" fill="#262626"/>
+   <path d="M60 120 A130 94 0 0 1 150 62" stroke="#6a6a6a" stroke-width="3" fill="none" opacity=".6"/>
+   <use href="#g" x="112" y="128"/><use href="#g" x="178" y="122"/><use href="#g" x="244" y="128"/>
+   <use href="#g" x="128" y="188"/><use href="#g" x="196" y="186"/>
+   <g class="steam" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M140 70 q-12 -16 0 -32 q12 -16 0 -30"/><path d="M190 64 q-12 -16 0 -32 q12 -16 0 -30"/><path d="M240 70 q-12 -16 0 -32 q12 -16 0 -30"/>
+   </g>
+   <g transform="translate(330 232)"><circle r="16" fill="#3f7d32"/><circle r="9" fill="#7cc068"/></g>
+  </svg>
+ </div>
+</header>
+
+<main>
+<section class="band" id="coccion">
+ <div class="wrap">
+  <h2>Cocción en sartén</h2>
+  <p class="lead">Toca el botón de cada paso para iniciar su temporizador. Llena la sartén con todas las gyozas que quepan, sin que se toquen.</p>
+  <ul class="need"><li>Sartén grande con tapa</li><li>Un chorrito de aceite</li><li>Agua a temperatura ambiente</li><li>1 cdta de maicena (opcional)</li></ul>
+  <ol class="steps" id="steps"></ol>
+  <p class="warn"><b>Ojo:</b> el agua salpica al caer en el aceite caliente. Viértela de una vez y tapa de inmediato. Antes de servir, el relleno debe estar muy caliente al centro; si tienes dudas, abre una y revisa.</p>
+  <a class="vid" href="https://youtube.com/shorts/9Qb3x64q7qw">▶ Míralo en video (YouTube)</a>
+ </div>
+</section>
+
+<section class="band alt" id="ingredientes">
+ <div class="wrap">
+  <h2>Qué llevan</h2>
+  <div class="grid">
+   <div class="sauce"><h3>Masa</h3><p>Harina de trigo y agua.</p></div>
+   <div class="sauce"><h3>Relleno</h3><p>Cerdo o pollo molido (según la etiqueta), repollo, zanahoria, cebollín, ciboulette, perejil, ajo, cebolla, jengibre, salsa de soya, sal, pimienta y fondo concentrado de la misma proteína del envase.</p></div>
+  </div>
+  <p class="warn"><b>Contiene trigo (gluten) y soya.</b></p>
+ </div>
+</section>
+
+<section class="band" id="salsas">
+ <div class="wrap">
+  <h2>Con qué acompañarlas</h2>
+  <p class="lead">Nuestras favoritas, de la más simple a la más jugada.</p>
+  <div class="grid">
+   <div class="sauce"><div class="dot" style="background:#3b2416"></div><h3>Soya</h3><p>La clásica. Sola o con unas gotas de limón.</p></div>
+   <div class="sauce"><div class="dot" style="background:#e6d3a8"></div><h3>Soya con sésamo</h3><p>Soya con semillas de sésamo tostadas espolvoreadas encima.</p></div>
+   <div class="sauce"><div class="dot" style="background:#3f7d32"></div><h3>Soya con ciboulette</h3><p>Soya con ciboulette picado fino. Fresca y aromática.</p></div>
+   <div class="sauce"><div class="dot" style="background:#7a3a12"></div><h3>Teriyaki</h3><p>Dulce y espesa. Ideal para quienes las prueban por primera vez.</p></div>
+   <div class="sauce"><div class="dot" style="background:#a0522d"></div><h3>Soya, vinagre y sésamo</h3><p>2 partes de soya, 1 de vinagre de arroz y unas gotas de aceite de sésamo.</p></div>
+   <div class="sauce"><div class="dot" style="background:#c8452f"></div><h3>Soya con merkén</h3><p>Soya con una pizca de merkén o ají. El toque picante de la casa.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="conservacion">
+ <div class="wrap">
+  <h2>Cómo guardarlas</h2>
+  <p class="lead">Son caseras y sin preservantes, así que el frío es su mejor aliado.</p>
+  <ul class="rules">
+   <li>Guárdalas en el congelador apenas llegues a casa (−18 °C).</li>
+   <li>Para disfrutarlas en su mejor sabor, consúmelas antes de 3 meses desde la fecha de elaboración indicada en el envase.</li>
+   <li>Cocínalas directo desde congeladas, sin descongelar.</li>
+   <li>Saca solo las que vas a cocinar y cierra bien la bolsa.</li>
+   <li class="no">No las vuelvas a congelar si se descongelaron.</li>
+   <li class="no">No las dejes a temperatura ambiente antes de cocinar.</li>
+  </ul>
+ </div>
+</section>
+
+</main>
+<footer>Gyozas caseras hechas a mano en tandas pequeñas</footer>
+
+<script>
+{
+const S=[
+ {t:"Dora la base",d:"Pon aceite en la sartén y, mientras se calienta, ordena las gyozas congeladas con la base plana hacia abajo, sin que se toquen. Dóralas a fuego fuerte.",s:180},
+ {t:"Agrega el agua",d:"Vierte agua a temperatura ambiente hasta cubrir un tercio de la altura de las gyozas. Si quieres una costra crujiente, mezcla antes el agua con 1 cdta de maicena.",s:0},
+ {t:"Tapa y deja al vapor",d:"Tapa la sartén y cocina hasta que se consuma casi toda el agua. Suele tomar entre 6 y 8 minutos.",s:420},
+ {t:"Sirve de inmediato",d:"Retíralas de la sartén y cómelas recién hechas, con la parte dorada hacia arriba. Mejor con cuchara: así no se pierde el jugo de adentro.",s:0}];
+const ol=document.getElementById('steps');
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,'0');
+ol.innerHTML=S.map((x,i)=>`<li class="step" id="p${i}"><div class="num">${i+1}</div><div><h3>${x.t}</h3><p>${x.d}</p></div><button class="tbtn" id="b${i}" type="button">${x.s?'▶ '+fmt(x.s):'Listo ✓'}</button></li>`).join('');
+let tm=null,cur=-1,left=0;
+function stop(){clearInterval(tm);tm=null}
+function finish(i){stop();const li=document.getElementById('p'+i),b=document.getElementById('b'+i);li.classList.remove('on');li.classList.add('done');b.classList.remove('run');b.textContent='Hecho ✓';
+ try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();o.stop(a.currentTime+.4)}catch(e){}
+ const n=document.getElementById('p'+(i+1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}
+S.forEach((x,i)=>{const b=document.getElementById('b'+i);b.addEventListener('click',()=>{
+ if(!x.s){finish(i);return}
+ if(cur===i&&tm){stop();b.classList.remove('run');b.textContent='▶ '+fmt(left);return}
+ if(cur!==i){if(tm&&cur>=0){const pb=document.getElementById('b'+cur);pb.classList.remove('run');pb.textContent='▶ '+fmt(left);document.getElementById('p'+cur).classList.remove('on')}stop();cur=i;left=x.s}
+ document.getElementById('p'+i).classList.add('on');document.getElementById('p'+i).classList.remove('done');b.classList.add('run');b.textContent='❚❚ '+fmt(left);
+ tm=setInterval(()=>{left--;b.textContent='❚❚ '+fmt(left);if(left<=0){finish(i);cur=-1}},1000)})});
+}
+</script>
+</body>
+</html>
